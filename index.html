@@ -11,6 +11,10 @@
 <meta property="og:title" content="Mohamed Ata | Junior Data Analyst">
 <meta property="og:description" content="Excel, Power BI and data analysis case studies.">
 <meta property="og:url" content="https://mohamedata135937-source.github.io/cv/">
+<meta property="og:image" content="https://mohamedata135937-source.github.io/cv/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="m6jLiyEe8JtEoDjTYTZmftM2iLVV70NYnTQplzZJJmY" />
 <meta name="theme-color" content="#070718">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070718'/%3E%3Cpath d='M4 20q6-12 12 0t12 0' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3C/svg%3E">
@@ -49,6 +53,7 @@ nav ul a:hover,nav ul a.on{color:var(--text)}
 nav ul a:hover::after,nav ul a.on::after{transform:scaleX(1)}
 .chipbtn{font:inherit;font-size:.85rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
 .chipbtn:hover{border-color:var(--cyan)}
+.burger{display:none}
 /* background blobs */
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
 @keyframes float{to{transform:translate(60px,-50px) scale(1.25)}}
@@ -188,7 +193,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
  .hero .wrap,.project,.contact{grid-template-columns:minmax(0,1fr)}
  .project:nth-child(even) .visual{order:0}
  .project{padding:20px}
- nav ul{display:none}
+ nav .wrap{gap:10px}
+ .burger{display:inline-block}
+ nav ul{display:none;position:absolute;top:100%;inset-inline:12px;flex-direction:column;gap:0;padding:8px 0;background:rgba(7,7,24,.97);border:1px solid var(--line);border-radius:16px;font-size:1rem}
+ nav.open ul{display:flex}
+ nav ul a{display:block;padding:10px 22px}
+ nav ul a::after{display:none}
  section{padding:70px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -200,7 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
 
 <nav id="nav"><div class="wrap">
   <a class="logo grad" href="#home"><span class="en">Mohamed Ata</span><span class="ar">محمد عطا</span></a>
-  <ul>
+  <ul id="menuList">
     <li><a href="#dashboards"><span class="en">Dashboards</span><span class="ar">الداشبوردات</span></a></li>
     <li><a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a></li>
     <li><a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a></li>
@@ -208,6 +218,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
     <li><a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
   </ul>
   <button class="chipbtn" id="lang" type="button">عربي</button>
+  <button class="chipbtn burger" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuList">☰</button>
 </div></nav>
 
 <header class="hero" id="home">
@@ -531,6 +542,12 @@ const seen = new IntersectionObserver(entries => entries.forEach(e => {
   $$("circle[data-dash]", e.target).forEach(c => { c.style.strokeDashoffset = c.dataset.off; c.style.strokeDasharray = `${c.dataset.dash} ${100 - c.dataset.dash}`; });
 }), { threshold: .12 });
 $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; seen.observe(el); el.addEventListener("transitionend", () => el.style.transitionDelay = "0ms", { once: true }); });
+
+/* mobile menu */
+function setMenu(open) { $("#nav").classList.toggle("open", open); $("#menu").setAttribute("aria-expanded", open); $("#menu").textContent = open ? "✕" : "☰"; }
+$("#menu").addEventListener("click", () => setMenu(!$("#nav").classList.contains("open")));
+addEventListener("click", e => { if (!e.target.closest("#menu")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /* scroll progress, nav, active link */
 function onScroll() {
